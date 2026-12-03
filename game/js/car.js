@@ -28,10 +28,11 @@ export class Car {
     this.reset(gridIndex);
   }
 
-  // Place the car on the start grid, two columns behind the start line.
+  // Place the car on the start grid, two columns behind the start line,
+  // with a full car length between rows so the field does not start stacked.
   reset(gridIndex) {
-    const back = 3 + Math.floor(gridIndex / 2) * 2;
-    const sideOffset = (gridIndex % 2 === 0 ? -1 : 1) * (ROAD_HALF_WIDTH * 0.42);
+    const back = 6 + Math.floor(gridIndex / 2) * 7;
+    const sideOffset = (gridIndex % 2 === 0 ? -1 : 1) * (ROAD_HALF_WIDTH * 0.45);
     const start = CENTERLINE[(CENTERLINE.length - back) % CENTERLINE.length];
     this.x = start.x + -start.dirY * sideOffset;
     this.y = start.y + start.dirX * sideOffset;
