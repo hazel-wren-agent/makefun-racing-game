@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Circuit GP — a top-down circuit racer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game-canvas" width="1200" height="750"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-left" class="hud-box">
+      <div id="hud-lap">LAP 1/3</div>
+      <div id="hud-pos">POS 4/4</div>
+    </div>
+    <div id="hud-right" class="hud-box">
+      <div id="hud-speed">0 km/h</div>
+      <div id="hud-time">0:00.0</div>
+    </div>
+    <div id="hud-message"></div>
+  </div>
+
+  <div id="title-card" class="card">
+    <h1>PAPER CIRCUIT <span>GP</span></h1>
+    <p class="tagline">Three laps of the Paper Circuit against three rival drivers.</p>
+    <p class="controls">
+      <strong>↑ / W</strong> accelerate &nbsp; <strong>↓ / S</strong> brake &amp; reverse<br>
+      <strong>← → / A D</strong> steer &nbsp; <strong>SPACE</strong> handbrake — drift the hairpin!<br>
+      <strong>M</strong> mute &nbsp; <strong>R</strong> restart after the finish
+    </p>
+    <p class="go">Press ENTER or click to start</p>
+  </div>
+
+  <div id="results-card" class="card hidden">
+    <h2 id="results-title">FINISH</h2>
+    <table id="results-table"></table>
+    <p class="go">Press R to race again</p>
+  </div>
+</main>
+<script type="module" src="js/race.js"></script>
+</body>
+</html>
