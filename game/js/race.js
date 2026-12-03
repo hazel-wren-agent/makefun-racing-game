@@ -337,4 +337,6 @@ resetRace(1);
 if (!stageScene()) {
   state = 'title';
 }
+// The maker's screenshot harness polls this flag before capturing a scene.
+window.__shotReady = true;
 requestAnimationFrame(frame);
