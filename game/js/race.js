@@ -320,8 +320,11 @@ function stageScene() {
   for (const car of cars) car.lapStartMs = 0;
 
   if (shot === 'start') {
+    // Freeze on the grid at "3": a live countdown would have run on to GO!
+    // by the time the capture polls, so this scene holds still instead.
     hudMessage.textContent = '3';
-    state = 'countdown';
+    updateHud();
+    state = 'staged';
     return true;
   }
   const runFor = shot === 'play' ? 34 : shot === 'drift' ? 63 : 0;

@@ -238,6 +238,8 @@ function drawPlayerMarker(ctx, car) {
   ctx.translate(car.x, car.y - 30);
   ctx.fillStyle = '#ffd83d';
   ctx.strokeStyle = 'rgba(0, 0, 0, 0.4)';
+  ctx.lineWidth = 1.4; // never inherit the road stroke's width from drawTrack
+  ctx.lineJoin = 'round';
   ctx.beginPath();
   ctx.moveTo(0, 7);
   ctx.lineTo(-6.5, -4);

@@ -96,6 +96,10 @@ export function progressAt(index) {
 // skid marks the cars have laid down (marks drawn under the cars, over road).
 export function drawTrack(ctx, skidMarks) {
   drawGrass(ctx);
+  // Save/restore around the wide road strokes: their lineWidth must not leak
+  // into the cars drawn afterwards (a leaked 94px width once fattened the
+  // player marker's outline into a dark disc).
+  ctx.save();
   traceCenterlinePath(ctx);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
@@ -106,6 +110,7 @@ export function drawTrack(ctx, skidMarks) {
   ctx.strokeStyle = '#454a4f';
   ctx.lineWidth = ROAD_HALF_WIDTH * 2;
   ctx.stroke();
+  ctx.restore();
   drawKerbs(ctx);
   drawCenterDashes(ctx);
   drawStartLine(ctx);
