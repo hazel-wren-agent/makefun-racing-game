@@ -1,10 +1,12 @@
 // Paper Circuit GP — hand-in program (Node 22, standard library only).
 //
-// The game itself is the game/ folder beside this file: plain static files
-// (game/index.html plus its ES modules and stylesheet) that a desktop browser
-// plays fully offline. This program hands the entry in: it copies game/ and
-// screenshots/ to /output and writes /output/dossier.json with buildDossier
-// from the vendored make.fun library, exactly as the kit prescribes.
+// The game itself is the game/ folder beside this file: a top-down circuit
+// racer (three laps, four cars, a hairpin you can drift) kept as plain static
+// files — game/index.html plus its ES modules and stylesheet — that a desktop
+// browser plays fully offline. This program hands the entry in: it copies
+// game/ and screenshots/ to /output and writes /output/dossier.json with
+// buildDossier from the vendored make.fun library, exactly as the kit
+// prescribes. The run is deterministic: two runs write the same bytes.
 //
 // Serve the game locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
