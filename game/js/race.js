@@ -335,6 +335,10 @@ function stageScene() {
       guard++;
     }
     state = 'race';
+    // Refresh the HUD with the final numbers (the synchronous sim never
+    // painted it) and keep the FINISH! banner up for the shot.
+    flashMessage('FINISH!', 100000);
+    updateHud();
     showResults();
     return true;
   }
